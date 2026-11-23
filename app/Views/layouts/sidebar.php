@@ -6,22 +6,25 @@ $role = $user['role'] ?? '';
 $menus = [
     'admin' => [
         ['label' => 'Dashboard', 'url' => 'dashboard.php', 'icon' => 'bi-speedometer2'],
-        ['label' => 'Anggota', 'url' => '#', 'icon' => 'bi-people'],
+        ['label' => 'Anggota', 'url' => 'members.php', 'icon' => 'bi-people'],
         ['label' => 'Pelatih', 'url' => 'coaches.php', 'icon' => 'bi-person-badge'],
         ['label' => 'Program Latihan', 'url' => 'programs.php', 'icon' => 'bi-water'],
-        ['label' => 'Jadwal Latihan', 'url' => '#', 'icon' => 'bi-calendar-week'],
+        ['label' => 'Jadwal Latihan', 'url' => 'schedules.php', 'icon' => 'bi-calendar-week'],
+        ['label' => 'Sesi Latihan', 'url' => 'training_sessions.php', 'icon' => 'bi bi-calendar-week'],
+        ['label' => 'Penugasan Pelatih', 'url' => 'coach_assignments.php', 'icon' => 'bi bi-person-workspace'],
         ['label' => 'Absensi', 'url' => '#', 'icon' => 'bi-clipboard-check'],
         ['label' => 'Galeri', 'url' => '#', 'icon' => 'bi-images'],
-        ['label' => 'Pengguna', 'url' => '#', 'icon' => 'bi-person-gear'],
+        ['label' => 'Pengguna', 'url' => 'users.php', 'icon' => 'bi-person-gear'],
     ],
 
     'management' => [
         ['label' => 'Dashboard', 'url' => 'dashboard.php', 'icon' => 'bi-speedometer2'],
-        ['label' => 'Anggota', 'url' => '#', 'icon' => 'bi-people'],
+        ['label' => 'Anggota', 'url' => 'members.php', 'icon' => 'bi-people'],
         ['label' => 'Pelatih', 'url' => 'coaches.php', 'icon' => 'bi-person-badge'],
         ['label' => 'Program Latihan', 'url' => 'programs.php', 'icon' => 'bi-water'],
-        ['label' => 'Jadwal Latihan', 'url' => '#', 'icon' => 'bi-calendar-week'],
-        ['label' => 'Penugasan Pelatih', 'url' => '#', 'icon' => 'bi-person-check'],
+        ['label' => 'Jadwal Latihan', 'url' => 'schedules.php', 'icon' => 'bi-calendar-week'],
+        ['label' => 'Sesi Latihan', 'url' => 'training_sessions.php', 'icon' => 'bi bi-calendar-week'],
+        ['label' => 'Penugasan Pelatih', 'url' => 'coach_assignments.php', 'icon' => 'bi bi-person-workspace'],
         ['label' => 'Laporan', 'url' => '#', 'icon' => 'bi-file-earmark-bar-graph'],
     ],
 
@@ -29,7 +32,7 @@ $menus = [
         ['label' => 'Dashboard', 'url' => 'dashboard.php', 'icon' => 'bi-speedometer2'],
         ['label' => 'Jadwal Latihan', 'url' => '#', 'icon' => 'bi-calendar-week'],
         ['label' => 'Program Latihan', 'url' => 'programs.php', 'icon' => 'bi-water'],
-        ['label' => 'Absensi', 'url' => '#', 'icon' => 'bi-clipboard-check'],
+        ['label' => 'Absensi', 'url' => 'attendance.php', 'icon' => 'bi-clipboard-check'],
         ['label' => 'Catatan Latihan', 'url' => '#', 'icon' => 'bi-journal-text'],
     ],
 ];

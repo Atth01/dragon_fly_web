@@ -3,7 +3,9 @@
 declare(strict_types=1);
 
 require_once dirname(__DIR__) . '/config/app.php';
+require_once APP_ROOT . '/config/database.php';
 require_once APP_ROOT . '/app/Middleware/AuthMiddleware.php';
+require_once APP_ROOT . '/app/Controllers/DashboardController.php';
 
 requireAuth();
 
@@ -22,13 +24,25 @@ if (!isset($dashboardViews[$role])) {
     exit;
 }
 
+try {
+    $controller = new DashboardController($pdo);
+    $dashboardData = $controller->index($user);
+
+    $stats = $dashboardData['stats'];
+    $sessions = $dashboardData['sessions'];
+    $coachNotLinked = $dashboardData['coach_not_linked'] ?? false;
+
+} catch (Throwable $e) {
+    error_log('DASHBOARD ERROR: ' . $e->getMessage());
+
+    http_response_code(500);
+    exit('Terjadi kesalahan saat memuat dashboard.');
+}
+
 $pageTitle = 'Dashboard';
 
-// Tampilkan header dan sidebar
 require APP_ROOT . '/app/Views/layouts/header.php';
 
-// Tampilkan dashboard berdasarkan role
 require APP_ROOT . '/app/Views/dashboard/' . $dashboardViews[$role];
 
-// Tampilkan footer
 require APP_ROOT . '/app/Views/layouts/footer.php';
