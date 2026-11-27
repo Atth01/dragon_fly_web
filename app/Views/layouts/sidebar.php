@@ -11,9 +11,11 @@ $menus = [
         ['label' => 'Program Latihan', 'url' => 'programs.php', 'icon' => 'bi-water'],
         ['label' => 'Jadwal Latihan', 'url' => 'schedules.php', 'icon' => 'bi-calendar-week'],
         ['label' => 'Sesi Latihan', 'url' => 'training_sessions.php', 'icon' => 'bi bi-calendar-week'],
-        ['label' => 'Penugasan Pelatih', 'url' => 'coach_assignments.php', 'icon' => 'bi bi-person-workspace'],
-        ['label' => 'Absensi', 'url' => '#', 'icon' => 'bi-clipboard-check'],
-        ['label' => 'Galeri', 'url' => '#', 'icon' => 'bi-images'],
+        ['label' => 'Manajemen Penempatan', 'url' => 'coach_assignments.php', 'icon' => 'bi bi-person-workspace'],
+        ['label' => 'Absensi', 'url' => 'attendance.php', 'icon' => 'bi-clipboard-check'],
+        ['label' => 'Rekap Absensi Anggota', 'url' => 'attendance.php?action=recap_members', 'icon' => 'bi-people'],
+        ['label' => 'Rekap Pertemuan', 'url' => 'attendance.php?action=recap_sessions', 'icon' => 'bi-calendar-check'],
+        ['label' => 'Galeri', 'url' => 'gallery.php', 'icon' => 'bi-images'],
         ['label' => 'Pengguna', 'url' => 'users.php', 'icon' => 'bi-person-gear'],
     ],
 
@@ -24,7 +26,7 @@ $menus = [
         ['label' => 'Program Latihan', 'url' => 'programs.php', 'icon' => 'bi-water'],
         ['label' => 'Jadwal Latihan', 'url' => 'schedules.php', 'icon' => 'bi-calendar-week'],
         ['label' => 'Sesi Latihan', 'url' => 'training_sessions.php', 'icon' => 'bi bi-calendar-week'],
-        ['label' => 'Penugasan Pelatih', 'url' => 'coach_assignments.php', 'icon' => 'bi bi-person-workspace'],
+        ['label' => 'Manajemen Penempatan', 'url' => 'coach_assignments.php', 'icon' => 'bi bi-person-workspace'],
         ['label' => 'Laporan', 'url' => '#', 'icon' => 'bi-file-earmark-bar-graph'],
     ],
 

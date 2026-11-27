@@ -117,22 +117,27 @@ if ($action === 'edit' && $id > 0) {
 // =====================================
 if ($action === 'update' && $id > 0 && $_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    $result = $controller->update($id, $_POST);
+    
+$result = $controller->update($id, $_POST);
 
-    if ($result['success']) {
+if ($result === true) {
 
-        header('Location: ' . APP_URL . '/training_sessions.php?message=updated');
+    header(
+        'Location: ' . APP_URL .
+        '/training_sessions.php?message=updated'
+    );
 
-    } else {
+} else {
 
-        header(
-            'Location: ' . APP_URL .
-            '/training_sessions.php?message=error&detail=' .
-            urlencode($result['message'])
-        );
-    }
+    header(
+        'Location: ' . APP_URL .
+        '/training_sessions.php?message=error&detail=' .
+        urlencode('Gagal memperbarui sesi latihan.')
+    );
+}
 
-    exit;
+exit;
+
 }
 
 // =====================================

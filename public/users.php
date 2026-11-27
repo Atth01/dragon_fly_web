@@ -7,6 +7,7 @@ require_once APP_ROOT . '/config/database.php';
 require_once APP_ROOT . '/app/Middleware/AuthMiddleware.php';
 require_once APP_ROOT . '/app/Controllers/UserController.php';
 
+
 // Wajib login
 requireAuth();
 

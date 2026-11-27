@@ -1,0 +1,1328 @@
+
+/* =========================================================
+   DRAGONFLY SWIMMING CLUB - PUBLIC WEBSITE
+   ========================================================= */
+
+/* =========================
+   1. ROOT & VARIABLES
+========================= */
+
+:root {
+    --df-navy: #0b1f3a;
+    --df-navy-light: #16365c;
+    --df-blue: #2563eb;
+    --df-aqua: #38bdf8;
+    --df-cyan: #67e8f9;
+
+    --df-white: #ffffff;
+    --df-light: #f5f9fc;
+    --df-light-blue: #eaf6ff;
+
+    --df-text: #172b45;
+    --df-text-muted: #64748b;
+
+    --df-border: #e2e8f0;
+
+    --df-radius-sm: 8px;
+    --df-radius-md: 14px;
+    --df-radius-lg: 22px;
+
+    --df-shadow-sm: 0 4px 12px rgba(11, 31, 58, 0.06);
+    --df-shadow-md: 0 10px 30px rgba(11, 31, 58, 0.10);
+
+    --df-transition: 0.25s ease;
+}
+
+/* =========================
+   2. GLOBAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--df-text);
+    background: var(--df-white);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
+/* =========================
+   3. NAVBAR
+========================= */
+
+.public-navbar {
+    width: 100%;
+    background: var(--df-white);
+    border-bottom: 1px solid var(--df-border);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.public-navbar-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 32px;
+    min-height: 82px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+/* BRAND */
+
+.public-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.public-brand-logo {
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(
+        135deg,
+        var(--df-blue),
+        var(--df-aqua)
+    );
+
+    color: var(--df-white);
+    font-size: 18px;
+    font-weight: 800;
+
+    border-radius: 14px;
+}
+
+.public-brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.public-brand-text strong {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--df-navy);
+}
+
+.public-brand-text span {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--df-blue);
+}
+
+/* NAV LINKS */
+
+.public-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.public-nav-links a {
+    position: relative;
+
+    color: var(--df-text-muted);
+    font-size: 13px;
+    font-weight: 500;
+
+    transition: var(--df-transition);
+}
+
+.public-nav-links a:hover,
+.public-nav-links a.active {
+    color: var(--df-blue);
+}
+
+.public-nav-links a.active::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+
+    width: 100%;
+    height: 2px;
+
+    background: var(--df-blue);
+    border-radius: 10px;
+}
+
+/* CTA BUTTON */
+
+.public-nav-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 11px 22px;
+
+    background: var(--df-blue);
+    color: var(--df-white);
+
+    border-radius: 50px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    white-space: nowrap;
+
+    transition: var(--df-transition);
+}
+
+.public-nav-cta:hover {
+    background: var(--df-navy);
+    transform: translateY(-2px);
+    box-shadow: var(--df-shadow-sm);
+}
+
+/* =========================
+   4. FOOTER
+========================= */
+
+.public-footer {
+    background: var(--df-navy);
+    color: var(--df-white);
+    margin-top: 80px;
+}
+
+.public-footer-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 65px 32px;
+
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.2fr;
+    gap: 60px;
+}
+
+/* FOOTER BRAND */
+
+.public-footer .public-brand-text strong {
+    color: var(--df-white);
+}
+
+.public-footer .public-brand-text span {
+    color: var(--df-aqua);
+}
+
+.public-footer .public-brand-logo {
+    background: linear-gradient(
+        135deg,
+        var(--df-blue),
+        var(--df-aqua)
+    );
+}
+
+.public-footer-description {
+    margin-top: 22px;
+    max-width: 350px;
+
+    color: #b8c7d9;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* FOOTER LINKS */
+
+.public-footer-links,
+.public-footer-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.public-footer-links h3,
+.public-footer-contact h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--df-white);
+}
+
+.public-footer-links a {
+    color: #b8c7d9;
+    font-size: 13px;
+    transition: var(--df-transition);
+}
+
+.public-footer-links a:hover {
+    color: var(--df-aqua);
+    padding-left: 5px;
+}
+
+/* FOOTER CONTACT */
+
+.public-footer-contact p {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+
+    color: #b8c7d9;
+    font-size: 13px;
+}
+
+/* FOOTER BOTTOM */
+
+.public-footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+
+    max-width: 1280px;
+    margin: 0 auto;
+
+    padding: 22px 32px;
+
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.public-footer-bottom p {
+    color: #94a9c2;
+    font-size: 12px;
+}
+
+/* =========================
+   5. CONTAINER
+========================= */
+
+.public-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 32px;
+}
+
+.public-section {
+    padding: 90px 0;
+}
+
+.public-section-light {
+    background: var(--df-light);
+}
+
+.public-section-blue {
+    background: var(--df-light-blue);
+}
+
+/* =========================
+   6. SECTION TITLES
+========================= */
+
+.public-section-heading {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 50px;
+}
+
+.public-section-label {
+    display: inline-block;
+
+    color: var(--df-blue);
+    background: var(--df-light-blue);
+
+    padding: 7px 15px;
+    border-radius: 50px;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+
+    margin-bottom: 15px;
+}
+
+.public-section-heading h2 {
+    font-size: clamp(28px, 4vw, 42px);
+    line-height: 1.3;
+    color: var(--df-navy);
+    font-weight: 800;
+}
+
+.public-section-heading p {
+    color: var(--df-text-muted);
+    font-size: 15px;
+    margin-top: 16px;
+}
+
+/* =========================
+   7. BUTTONS
+========================= */
+
+.public-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 13px 24px;
+
+    border-radius: 50px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: var(--df-transition);
+}
+
+.public-btn-primary {
+    background: var(--df-blue);
+    color: var(--df-white);
+}
+
+.public-btn-primary:hover {
+    background: var(--df-navy);
+    transform: translateY(-2px);
+}
+
+.public-btn-outline {
+    border: 1px solid var(--df-blue);
+    color: var(--df-blue);
+    background: transparent;
+}
+
+.public-btn-outline:hover {
+    background: var(--df-blue);
+    color: var(--df-white);
+}
+
+/* =========================
+   8. RESPONSIVE
+========================= */
+
+@media (max-width: 1100px) {
+
+    .public-navbar-container {
+        gap: 20px;
+    }
+
+    .public-nav-links {
+        gap: 18px;
+    }
+
+    .public-nav-links a {
+        font-size: 12px;
+    }
+
+    .public-footer-container {
+        gap: 35px;
+    }
+
+}
+
+@media (max-width: 900px) {
+
+    .public-navbar-container {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 18px 24px;
+    }
+
+    .public-brand {
+        margin-right: auto;
+    }
+
+    .public-nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .public-footer-container {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .public-footer-brand {
+        grid-column: 1 / -1;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .public-navbar-container {
+        padding: 16px;
+    }
+
+    .public-brand-logo {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+    }
+
+    .public-brand-text strong {
+        font-size: 15px;
+    }
+
+    .public-brand-text span {
+        font-size: 9px;
+    }
+
+    .public-nav-cta {
+        padding: 9px 16px;
+        font-size: 12px;
+    }
+
+    .public-nav-links {
+        gap: 12px 18px;
+    }
+
+    .public-nav-links a {
+        font-size: 12px;
+    }
+
+    .public-section {
+        padding: 65px 0;
+    }
+
+    .public-container {
+        padding: 0 20px;
+    }
+
+    .public-footer-container {
+        grid-template-columns: 1fr;
+        padding: 45px 24px;
+        gap: 35px;
+    }
+
+    .public-footer-brand {
+        grid-column: auto;
+    }
+
+    .public-footer-bottom {
+        flex-direction: column;
+        padding: 22px 24px;
+        text-align: center;
+        gap: 8px;
+    }
+
+}
+
+
+/* =========================================================
+   DRAGONFLY HOMEPAGE
+   ========================================================= */
+
+/* =========================
+   HERO
+========================= */
+
+.public-hero {
+    position: relative;
+    min-height: 680px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            110deg,
+            rgba(7, 24, 47, 0.96) 0%,
+            rgba(11, 31, 58, 0.88) 45%,
+            rgba(11, 31, 58, 0.48) 100%
+        ),
+        url('../images/hero-swimming.jpg');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    color: var(--df-white);
+}
+
+.public-hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 80% 30%,
+            rgba(56, 189, 248, 0.16),
+            transparent 35%
+        );
+}
+
+.public-hero-container {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 1280px;
+
+    margin: 0 auto;
+    padding: 80px 32px;
+}
+
+.public-hero-content {
+    max-width: 780px;
+}
+
+.public-hero-badge {
+    display: inline-block;
+
+    padding: 9px 16px;
+
+    border: 1px solid rgba(103, 232, 249, 0.35);
+    border-radius: 50px;
+
+    background: rgba(56, 189, 248, 0.10);
+
+    color: var(--df-cyan);
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    margin-bottom: 28px;
+}
+
+.public-hero h1 {
+    font-size: clamp(48px, 7vw, 86px);
+    line-height: 1.08;
+    font-weight: 800;
+    letter-spacing: -2px;
+
+    margin-bottom: 25px;
+}
+
+.public-hero h1 span {
+    color: var(--df-aqua);
+}
+
+.public-hero-content > p {
+    max-width: 600px;
+
+    color: #d0dfef;
+
+    font-size: 17px;
+    line-height: 1.8;
+
+    margin-bottom: 35px;
+}
+
+.public-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.public-hero-actions .public-btn-primary {
+    background: var(--df-aqua);
+    color: var(--df-navy);
+}
+
+.public-hero-actions .public-btn-primary:hover {
+    background: var(--df-white);
+}
+
+.public-btn-hero-outline {
+    color: var(--df-white);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.public-btn-hero-outline:hover {
+    background: var(--df-white);
+    color: var(--df-navy);
+}
+
+.public-hero-stats {
+    display: flex;
+    gap: 40px;
+
+    margin-top: 65px;
+    padding-top: 25px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.public-hero-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.public-hero-stat strong {
+    color: var(--df-aqua);
+    font-size: 13px;
+    letter-spacing: 1.5px;
+}
+
+.public-hero-stat span {
+    color: #a9bfd5;
+    font-size: 12px;
+}
+
+.public-hero-scroll {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.public-hero-scroll span {
+    width: 28px;
+    height: 1px;
+    background: var(--df-aqua);
+}
+
+/* =========================
+   ABOUT
+========================= */
+
+.public-about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 80px;
+}
+
+.public-about-visual {
+    position: relative;
+}
+
+.public-about-image-placeholder {
+    min-height: 480px;
+
+    border-radius: 30px;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(11, 31, 58, 0.85),
+            rgba(37, 99, 235, 0.70)
+        ),
+        url('../images/about-swimming.jpg');
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    align-items: flex-end;
+
+    padding: 45px;
+}
+
+.public-about-image-content {
+    color: var(--df-white);
+}
+
+.public-about-image-content > span {
+    color: var(--df-aqua);
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.public-about-image-content h2 {
+    font-size: 36px;
+    line-height: 1.25;
+
+    font-weight: 800;
+
+    margin: 15px 0;
+}
+
+.public-about-image-content p {
+    color: #d7e8f7;
+    font-size: 14px;
+}
+
+.public-about-floating-card {
+    position: absolute;
+    bottom: -25px;
+    right: -25px;
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 20px 24px;
+
+    background: var(--df-white);
+    border-radius: 18px;
+
+    box-shadow: var(--df-shadow-md);
+}
+
+.public-about-floating-icon {
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--df-light-blue);
+    color: var(--df-blue);
+
+    border-radius: 14px;
+
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.public-about-floating-card div:last-child {
+    display: flex;
+    flex-direction: column;
+}
+
+.public-about-floating-card strong {
+    color: var(--df-navy);
+    font-size: 14px;
+}
+
+.public-about-floating-card span {
+    color: var(--df-text-muted);
+    font-size: 12px;
+}
+
+.public-about-content h2 {
+    font-size: clamp(30px, 4vw, 45px);
+    line-height: 1.3;
+
+    color: var(--df-navy);
+    font-weight: 800;
+
+    margin-bottom: 25px;
+}
+
+.public-about-content h2 span {
+    color: var(--df-blue);
+}
+
+.public-about-content > p {
+    color: var(--df-text-muted);
+    font-size: 15px;
+    line-height: 1.9;
+
+    margin-bottom: 18px;
+}
+
+.public-about-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+
+    margin: 30px 0;
+}
+
+.public-about-feature {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    color: var(--df-navy);
+}
+
+.public-feature-icon {
+    width: 24px;
+    height: 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--df-light-blue);
+    color: var(--df-blue);
+
+    border-radius: 50%;
+
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.public-text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--df-blue);
+    font-size: 14px;
+    font-weight: 700;
+
+    transition: var(--df-transition);
+}
+
+.public-text-link:hover {
+    gap: 16px;
+}
+
+/* =========================
+   PROGRAMS
+========================= */
+
+.public-program-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.public-program-card {
+    position: relative;
+
+    padding: 35px;
+
+    background: var(--df-white);
+    border: 1px solid var(--df-border);
+
+    border-radius: 22px;
+
+    transition: var(--df-transition);
+}
+
+.public-program-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--df-shadow-md);
+}
+
+.public-program-card-featured {
+    border: 1px solid var(--df-blue);
+
+    box-shadow: 0 10px 30px rgba(37, 99, 235, 0.08);
+}
+
+.public-program-number {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+
+    color: #dbeafe;
+
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.public-program-icon {
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--df-light-blue);
+    border-radius: 18px;
+
+    font-size: 30px;
+
+    margin-bottom: 25px;
+}
+
+.public-program-card h3 {
+    color: var(--df-navy);
+    font-size: 21px;
+    font-weight: 800;
+
+    margin-bottom: 15px;
+}
+
+.public-program-card p {
+    color: var(--df-text-muted);
+    font-size: 14px;
+    line-height: 1.8;
+
+    min-height: 120px;
+
+    margin-bottom: 25px;
+}
+
+.public-program-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--df-blue);
+    font-size: 13px;
+    font-weight: 700;
+
+    transition: var(--df-transition);
+}
+
+.public-program-link:hover {
+    gap: 15px;
+}
+
+/* =========================
+   WHY DRAGONFLY
+========================= */
+
+.public-why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.public-why-item {
+    text-align: center;
+    padding: 30px 20px;
+
+    border: 1px solid var(--df-border);
+    border-radius: 20px;
+
+    transition: var(--df-transition);
+}
+
+.public-why-item:hover {
+    border-color: var(--df-blue);
+    transform: translateY(-5px);
+    box-shadow: var(--df-shadow-sm);
+}
+
+.public-why-icon {
+    width: 70px;
+    height: 70px;
+
+    margin: 0 auto 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--df-light-blue);
+    border-radius: 20px;
+
+    font-size: 30px;
+}
+
+.public-why-item h3 {
+    color: var(--df-navy);
+    font-size: 16px;
+    font-weight: 700;
+
+    margin-bottom: 12px;
+}
+
+.public-why-item p {
+    color: var(--df-text-muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* =========================
+   CTA
+========================= */
+
+.public-cta {
+    position: relative;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            110deg,
+            rgba(11, 31, 58, 0.97),
+            rgba(22, 54, 92, 0.90)
+        ),
+        url('../images/cta-swimming.jpg');
+
+    background-size: cover;
+    background-position: center;
+
+    padding: 100px 0;
+
+    color: var(--df-white);
+}
+
+.public-cta-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 80% 50%,
+            rgba(56, 189, 248, 0.16),
+            transparent 40%
+        );
+}
+
+.public-cta-container {
+    position: relative;
+    z-index: 2;
+}
+
+.public-cta-content {
+    max-width: 750px;
+}
+
+.public-cta-label {
+    color: var(--df-aqua);
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.public-cta-content h2 {
+    font-size: clamp(42px, 6vw, 72px);
+    line-height: 1.1;
+
+    font-weight: 800;
+
+    margin: 20px 0;
+}
+
+.public-cta-content h2 span {
+    color: var(--df-aqua);
+}
+
+.public-cta-content p {
+    color: #c7d9ea;
+    font-size: 16px;
+    line-height: 1.8;
+
+    max-width: 550px;
+
+    margin-bottom: 30px;
+}
+
+.public-btn-white {
+    background: var(--df-white);
+    color: var(--df-navy);
+}
+
+.public-btn-white:hover {
+    background: var(--df-aqua);
+    transform: translateY(-3px);
+}
+
+/* =========================
+   HOMEPAGE RESPONSIVE
+========================= */
+
+@media (max-width: 1000px) {
+
+    .public-about-grid {
+        gap: 50px;
+    }
+
+    .public-program-grid {
+        gap: 18px;
+    }
+
+    .public-program-card {
+        padding: 25px;
+    }
+
+    .public-why-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .public-hero {
+        min-height: 650px;
+    }
+
+    .public-hero-container {
+        padding: 70px 24px;
+    }
+
+    .public-hero h1 {
+        font-size: clamp(42px, 10vw, 64px);
+        letter-spacing: -1px;
+    }
+
+    .public-hero-content > p {
+        font-size: 15px;
+    }
+
+    .public-hero-stats {
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .public-hero-stat {
+        min-width: 100px;
+    }
+
+    .public-about-grid {
+        grid-template-columns: 1fr;
+        gap: 60px;
+    }
+
+    .public-about-image-placeholder {
+        min-height: 400px;
+    }
+
+    .public-about-floating-card {
+        right: 15px;
+        bottom: -20px;
+    }
+
+    .public-program-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .public-program-card p {
+        min-height: auto;
+    }
+
+    .public-cta {
+        padding: 75px 0;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .public-hero {
+        min-height: 600px;
+    }
+
+    .public-hero-badge {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+    }
+
+    .public-hero h1 {
+        font-size: 43px;
+    }
+
+    .public-hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .public-hero-actions .public-btn {
+        width: 100%;
+    }
+
+    .public-hero-stats {
+        gap: 15px;
+    }
+
+    .public-hero-stat strong {
+        font-size: 11px;
+    }
+
+    .public-hero-stat span {
+        font-size: 10px;
+    }
+
+    .public-about-image-placeholder {
+        min-height: 350px;
+        padding: 30px;
+    }
+
+    .public-about-image-content h2 {
+        font-size: 28px;
+    }
+
+    .public-about-floating-card {
+        padding: 15px;
+    }
+
+    .public-about-features {
+        grid-template-columns: 1fr;
+    }
+
+    .public-why-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .public-cta-content h2 {
+        font-size: 42px;
+    }
+    
+
+}
+
+/* NAVBAR ACTION BUTTONS */
+.public-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* LOGIN BUTTON */
+.public-nav-login {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 22px;
+    border: 1px solid var(--border-color);
+    border-radius: 50px;
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.public-nav-login:hover {
+    background: var(--light-bg);
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .public-nav-actions {
+        gap: 8px;
+    }
+
+    .public-nav-login {
+        padding: 9px 15px;
+        font-size: 13px;
+    }
+
+    .public-nav-cta {
+        padding: 9px 15px;
+        font-size: 13px;
+    }
+}
+
+

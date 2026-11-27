@@ -109,8 +109,8 @@ class UserController
         // Username
         if ($username === '') {
             $errors[] = 'Username wajib diisi.';
-        } elseif (!preg_match('/^[a-zA-Z0-9_.-]{4,50}$/', $username)) {
-            $errors[] = 'Username harus 4-50 karakter dan hanya boleh berisi huruf, angka, titik, garis bawah, atau tanda hubung.';
+        } elseif (strlen($username) < 3 || strlen($username) > 50) {
+            $errors[] = 'Username harus memiliki panjang 3 sampai 50 karakter.';
         } elseif ($this->userModel->usernameExists($username)) {
             $errors[] = 'Username sudah digunakan.';
         }
@@ -257,10 +257,10 @@ class UserController
             ];
         }
 
-        if (!preg_match('/^[a-zA-Z0-9._-]{3,50}$/', $username)) {
+        if (strlen($username) < 3 || strlen($username) > 50) {
             return [
                 'success' => false,
-                'message' => 'Username minimal 3 karakter dan hanya boleh berisi huruf, angka, titik, garis bawah, atau strip.'
+                'message' => 'Username harus memiliki panjang 3 sampai 50 karakter.'
             ];
         }
 
@@ -305,7 +305,7 @@ class UserController
         try {
             $this->userModel->update($id, [
                 'name' => $name,
-                'role' => $role,
+                'role_name' => $role,
                 'username' => $username,
                 'email' => $email !== '' ? $email : null,
                 'coach_id' => $coachId

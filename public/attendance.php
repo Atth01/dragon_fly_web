@@ -26,7 +26,9 @@ if ($action === 'index') {
     $data = $controller->index();
 
     $sessions = $data['sessions'];
-    $role = $data['user']['role'] ?? '';
+    $user = $data['user'];
+    $role = $user['role'] ?? '';
+
     $pageTitle = 'Absensi Latihan';
 
     require APP_ROOT . '/app/Views/layouts/header.php';
@@ -36,12 +38,122 @@ if ($action === 'index') {
     exit;
 }
 
+// 2. REKAP KEHADIRAN ANGGOTA
+if ($action === 'recap_members') {
+    $data = $controller->recapMembers();
+
+    $user = $data['user'];
+    $memberList = $data['memberList'] ?? [];
+    $schedules = $data['schedules'];
+    $members = $data['members'];
+    $filters = $data['filters'];
+
+    // Filter anggota aktif
+    $memberId = (int) ($filters['member_id'] ?? 0);
+
+    $pageTitle = 'Rekap Kehadiran Anggota';
+
+    require APP_ROOT . '/app/Views/layouts/header.php';
+    require APP_ROOT . '/app/Views/attendance/recap_members.php';
+    require APP_ROOT . '/app/Views/layouts/footer.php';
+    exit;
+}
+
+// 3. REKAP KEHADIRAN PER PERTEMUAN
+if ($action === 'recap_sessions') {
+    $data = $controller->recapSessions();
+
+    $user = $data['user'];
+    $coaches = $data['coaches'];
+    $schedules = $data['schedules'];
+    $sessions = $data['sessions'];
+    $filters = $data['filters'];
+
+    $pageTitle = 'Rekap Kehadiran Pertemuan';
+
+    require APP_ROOT . '/app/Views/layouts/header.php';
+    require APP_ROOT . '/app/Views/attendance/recap_sessions.php';
+    require APP_ROOT . '/app/Views/layouts/footer.php';
+    exit;
+}
+
 // =====================================
-// 2. DETAIL SESI DAN FORM ABSENSI
+// EXPORT REKAP ANGGOTA - EXCEL
+// =====================================
+if ($action === 'export_members_excel') {
+    $controller->exportMembersExcel();
+    exit;
+}
+
+// =====================================
+// 4. EXPORT REKAP KEHADIRAN ANGGOTA
+// =====================================
+if ($action === 'export_members_excel') {
+    $controller->exportMembersExcel();
+    exit;
+}
+
+if ($action === 'export_members_pdf') {
+    $controller->exportMembersPdf();
+    exit;
+}
+
+
+// =====================================
+// 5. EXPORT REKAP KEHADIRAN PERTEMUAN
+// =====================================
+if ($action === 'export_sessions_excel') {
+    $controller->exportSessionsExcel();
+    exit;
+}
+
+if ($action === 'export_sessions_pdf') {
+    $controller->exportSessionsPdf();
+    exit;
+}
+
+// =====================================
+// 4. PROSES SCAN QR CODE
+// =====================================
+if ($action === 'scan' && $id > 0) {
+
+    header('Content-Type: application/json; charset=UTF-8');
+    header('Cache-Control: no-store, no-cache, must-revalidate');
+    header('X-Content-Type-Options: nosniff');
+
+    try {
+
+        $result = $controller->scan($id);
+
+        echo json_encode(
+            $result,
+            JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES
+        );
+
+    } catch (Throwable $e) {
+
+        error_log('Attendance QR scan error: ' . $e->getMessage());
+
+        http_response_code(500);
+
+        echo json_encode([
+            'success' => false,
+            'message' => 'Terjadi kesalahan saat memproses absensi.'
+        ], JSON_UNESCAPED_UNICODE);
+    }
+
+    exit;
+}
+
+// =====================================
+// 6. DETAIL SESI DAN FORM ABSENSI
 // =====================================
 if ($action === 'show' && $id > 0) {
 
     $data = $controller->show($id);
+
+    $user = $data['user'];
+    $role = $user['role'] ?? '';
 
     $session = $data['session'];
     $members = $data['members'];
@@ -56,14 +168,16 @@ if ($action === 'show' && $id > 0) {
     exit;
 }
 
-// =====================================
-// 3. PROSES SIMPAN ABSENSI
-// =====================================
-if (
-    $action === 'store' &&
-    $id > 0 &&
-    $_SERVER['REQUEST_METHOD'] === 'POST'
-) {
+
+ // =====================================
+ // 7. PROSES SIMPAN ABSENSI MANUAL
+ // =====================================
+if ($action === 'store' && $id > 0) {
+
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        http_response_code(405);
+        exit('Method tidak diperbolehkan.');
+    }
 
     try {
 
@@ -97,8 +211,62 @@ if (
     exit;
 }
 
+
+ // =====================================
+ // 8. PROSES SELESAIKAN SESI
+ // =====================================
+if ($action === 'complete' && $id > 0) {
+
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        http_response_code(405);
+        exit('Method tidak diperbolehkan.');
+    }
+
+    try {
+
+        $controller->complete($id);
+
+        header(
+            'Location: ' . APP_URL .
+            '/attendance.php?action=show&id=' . $id .
+            '&message=completed'
+        );
+
+    } catch (PDOException $e) {
+
+        error_log('Attendance completion database error: ' . $e->getMessage());
+
+        header(
+            'Location: ' . APP_URL .
+            '/attendance.php?action=show&id=' . $id .
+            '&message=error'
+        );
+
+    } catch (RuntimeException $e) {
+
+        header(
+            'Location: ' . APP_URL .
+            '/attendance.php?action=show&id=' . $id .
+            '&message=error&detail=' . urlencode($e->getMessage())
+        );
+
+    } catch (Throwable $e) {
+
+        error_log('Attendance completion error: ' . $e->getMessage());
+
+        header(
+            'Location: ' . APP_URL .
+            '/attendance.php?action=show&id=' . $id .
+            '&message=error'
+        );
+    }
+
+    exit;
+}
+
+
 // =====================================
-// 4. HALAMAN TIDAK DITEMUKAN
+// 9. HALAMAN TIDAK DITEMUKAN
 // =====================================
 http_response_code(404);
 

@@ -4,6 +4,12 @@
 $schedules = $schedules ?? [];
 $session = $session ?? [];
 
+$isLocked = in_array(
+    $session['status'] ?? '',
+    ['completed', 'cancelled'],
+    true
+);
+
 $days = [
     1 => 'Senin',
     2 => 'Selasa',
@@ -27,6 +33,19 @@ $days = [
 
     <div class="card border-0 shadow-sm">
         <div class="card-body p-4">
+            <?php if ($isLocked): ?>
+
+                <div class="alert alert-warning mb-4">
+                    <i class="bi bi-lock-fill me-2"></i>
+
+                    <?php if ($session['status'] === 'completed'): ?>
+                        Sesi ini sudah selesai. Seluruh informasi sesi tidak dapat diubah lagi.
+                    <?php else: ?>
+                        Sesi ini sudah dibatalkan. Seluruh informasi sesi tidak dapat diubah lagi.
+                    <?php endif; ?>
+                </div>
+
+            <?php endif; ?>
 
             <form action="<?= APP_URL ?>/training_sessions.php?action=update&id=<?= (int) $session['id'] ?>"
                   method="POST">
@@ -40,7 +59,8 @@ $days = [
 
                         <select name="schedule_id"
                                 class="form-select"
-                                required>
+                                required
+                                <?= $isLocked ? 'disabled' : '' ?>>
 
                             <?php foreach ($schedules as $schedule): ?>
 
@@ -70,7 +90,8 @@ $days = [
                                name="session_date"
                                class="form-control"
                                value="<?= htmlspecialchars($session['session_date'], ENT_QUOTES, 'UTF-8') ?>"
-                               required>
+                               required
+                                <?= $isLocked ? 'disabled' : '' ?>>
                     </div>
 
                     <div class="col-md-6">
@@ -78,24 +99,20 @@ $days = [
                             Status Sesi
                         </label>
 
-                        <select name="status" class="form-select" required>
+                        <select name="status" class="form-select" required
+                            <?= $isLocked ? 'disabled' : '' ?>>
 
-                            <option value="planned"
-                                <?= $session['status'] === 'planned' ? 'selected' : '' ?>>
-                                Terjadwal
-                            </option>
+                        <option value="planned"
+                            <?= $session['status'] === 'planned' ? 'selected' : '' ?>>
+                            Terjadwal
+                        </option>
 
-                            <option value="completed"
-                                <?= $session['status'] === 'completed' ? 'selected' : '' ?>>
-                                Selesai
-                            </option>
+                        <option value="cancelled"
+                            <?= $session['status'] === 'cancelled' ? 'selected' : '' ?>>
+                            Dibatalkan
+                        </option>
 
-                            <option value="cancelled"
-                                <?= $session['status'] === 'cancelled' ? 'selected' : '' ?>>
-                                Dibatalkan
-                            </option>
-
-                        </select>
+                    </select>
                     </div>
 
                     <div class="col-md-6">
@@ -107,7 +124,8 @@ $days = [
                                name="start_time"
                                class="form-control"
                                value="<?= htmlspecialchars(substr($session['start_time'], 0, 5), ENT_QUOTES, 'UTF-8') ?>"
-                               required>
+                               required
+                               <?= $isLocked ? 'disabled' : '' ?>>
                     </div>
 
                     <div class="col-md-6">
@@ -119,7 +137,8 @@ $days = [
                                name="end_time"
                                class="form-control"
                                value="<?= htmlspecialchars(substr($session['end_time'], 0, 5), ENT_QUOTES, 'UTF-8') ?>"
-                               required>
+                               required
+                               <?= $isLocked ? 'disabled' : '' ?>>
                     </div>
 
                     <div class="col-12">
@@ -128,27 +147,32 @@ $days = [
                         </label>
 
                         <textarea name="notes"
-                                  class="form-control"
-                                  rows="3"><?= htmlspecialchars($session['notes'] ?? '', ENT_QUOTES, 'UTF-8') ?></textarea>
+                            class="form-control"
+                            rows="3"
+                            <?= $isLocked ? 'disabled' : '' ?>><?= htmlspecialchars($session['notes'] ?? '', ENT_QUOTES, 'UTF-8') ?></textarea>
                     </div>
 
                 </div>
 
                 <hr class="my-4">
 
-                <div class="d-flex justify-content-end gap-2">
+                    <div class="d-flex justify-content-end gap-2">
 
-                    <a href="<?= APP_URL ?>/training_sessions.php"
-                       class="btn btn-outline-secondary">
-                        Batal
-                    </a>
+                        <a href="<?= APP_URL ?>/training_sessions.php"
+                        class="btn btn-outline-secondary">
+                            Kembali
+                        </a>
 
-                    <button type="submit" class="btn btn-primary">
-                        <i class="bi bi-save me-1"></i>
-                        Simpan Perubahan
-                    </button>
+                        <?php if (!$isLocked): ?>
 
-                </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-save me-1"></i>
+                                Simpan Perubahan
+                            </button>
+
+                        <?php endif; ?>
+
+                    </div>
 
             </form>
 

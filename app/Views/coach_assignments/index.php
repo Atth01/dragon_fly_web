@@ -4,6 +4,24 @@
 $assignments = $assignments ?? [];
 $memberAssignments = $memberAssignments ?? [];
 
+$memberPagination = $memberPagination ?? [
+    'data' => [],
+    'total' => 0,
+    'page' => 1,
+    'per_page' => 10,
+    'total_pages' => 0
+];
+
+$memberStatus = $_GET['member_status'] ?? 'active';
+$memberSearch = trim($_GET['member_search'] ?? '');
+$programId = (int) ($programId ?? 0);
+$programs = $programs ?? [];
+
+$memberPage = (int) ($memberPagination['page'] ?? 1);
+$memberPerPage = (int) ($memberPagination['per_page'] ?? 10);
+$memberTotal = (int) ($memberPagination['total'] ?? 0);
+$memberTotalPages = (int) ($memberPagination['total_pages'] ?? 0);
+
 $activeTab = $_GET['tab'] ?? 'members';
 
 if (!in_array($activeTab, ['members', 'coaches'], true)) {
@@ -37,15 +55,11 @@ $dayLabels = [
 ];
 
 $totalCoaches = count($assignments);
-$totalMembers = count($memberAssignments);
 
 $uniqueCoaches = count(array_unique(
     array_column($assignments, 'coach_id')
 ));
 
-$uniqueMembers = count(array_unique(
-    array_column($memberAssignments, 'member_id')
-));
 
 ?>
 
@@ -78,9 +92,9 @@ $uniqueMembers = count(array_unique(
         <div class="col-md-4">
             <div class="card border-0 shadow-sm">
                 <div class="card-body">
-                    <div class="text-muted small">Anggota Ditempatkan</div>
+                    <div class="text-muted small">Total Penempatan Anggota</div>
                     <h3 class="fw-bold text-primary mb-0">
-                        <?= $uniqueMembers ?>
+                        <?= number_format($memberTotal) ?>
                     </h3>
                 </div>
             </div>
@@ -141,9 +155,8 @@ $uniqueMembers = count(array_unique(
 
             <?php if ($activeTab === 'members'): ?>
 
-                <!-- TAB ANGGOTA -->
-
-                <div class="d-flex justify-content-between align-items-center mb-3">
+                <!-- TAB ANGGOTA -->                              
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
                     <div>
                         <h5 class="fw-bold mb-1">Penempatan Anggota</h5>
                         <p class="text-muted small mb-0">
@@ -151,12 +164,99 @@ $uniqueMembers = count(array_unique(
                         </p>
                     </div>
 
-                    <a href="<?= APP_URL ?>/coach_assignments.php?action=member_create"
-                       class="btn btn-primary">
-                        <i class="bi bi-plus-lg me-1"></i>
-                        Tambah Anggota
-                    </a>
+                    <div class="d-flex gap-2">
+
+                        <!-- Arsip Penempatan -->
+                        <a href="<?= APP_URL ?>/coach_assignments.php?action=deleted_members"
+                        class="btn btn-outline-secondary">
+                            <i class="bi bi-archive me-1"></i>
+                            Arsip
+                        </a>
+
+                        <!-- Tambah Anggota -->
+                        <a href="<?= APP_URL ?>/coach_assignments.php?action=member_create"
+                        class="btn btn-primary">
+                            <i class="bi bi-plus-lg me-1"></i>
+                            Tambah Anggota
+                        </a>
+
+                    </div>
                 </div>
+
+
+                <!-- Tab Aktif dan Riwayat -->
+                <ul class="nav nav-pills mb-3">
+
+                    <li class="nav-item">
+                        <a class="nav-link <?= $memberStatus === 'active' ? 'active' : '' ?>"
+                        href="<?= APP_URL ?>/coach_assignments.php?tab=members&member_status=active&member_search=<?= urlencode($memberSearch) ?>&program_id=<?= $programId ?>">
+                            Aktif
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link <?= $memberStatus === 'history' ? 'active' : '' ?>"
+                        href="<?= APP_URL ?>/coach_assignments.php?tab=members&member_status=history&member_search=<?= urlencode($memberSearch) ?>&program_id=<?= $programId ?>">
+                            Riwayat
+                        </a>
+                    </li>
+
+                </ul>
+
+                <!-- Pencarian dan Filter -->
+                <form method="GET"
+                    action="<?= APP_URL ?>/coach_assignments.php"
+                    class="row g-2 mb-3">
+
+                    <input type="hidden" name="tab" value="members">
+
+                    <input type="hidden"
+                        name="member_status"
+                        value="<?= htmlspecialchars($memberStatus, ENT_QUOTES, 'UTF-8') ?>">
+
+                    <!-- Pencarian Anggota -->
+                    <div class="col-md-4">
+                        <input type="text"
+                            name="member_search"
+                            class="form-control"
+                            placeholder="Cari nama atau kode anggota..."
+                            value="<?= htmlspecialchars($memberSearch, ENT_QUOTES, 'UTF-8') ?>">
+                    </div>
+
+                    <!-- Filter Program -->
+                    <div class="col-md-3">
+                        <select name="program_id" class="form-select">
+
+                            <option value="0">Semua Program</option>
+
+                            <?php foreach ($programs as $program): ?>
+                                <option value="<?= (int) $program['id'] ?>"
+                                    <?= $programId === (int) $program['id'] ? 'selected' : '' ?>>
+                                    <?= htmlspecialchars(
+                                        $program['name'],
+                                        ENT_QUOTES,
+                                        'UTF-8'
+                                    ) ?>
+                                </option>
+                            <?php endforeach; ?>
+
+                        </select>
+                    </div>
+
+                    <!-- Tombol -->
+                    <div class="col-auto">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-search me-1"></i>
+                            Cari
+                        </button>
+
+                        <a href="<?= APP_URL ?>/coach_assignments.php?tab=members&member_status=<?= urlencode($memberStatus) ?>"
+                        class="btn btn-outline-secondary">
+                            Reset
+                        </a>
+                    </div>
+
+                </form>
 
                 <div class="table-responsive">
 
@@ -197,7 +297,9 @@ $uniqueMembers = count(array_unique(
 
                                     <tr>
 
-                                        <td><?= $index + 1 ?></td>
+                                        <td>
+                                            <?= (($memberPage - 1) * $memberPerPage) + $index + 1 ?>
+                                        </td>
 
                                         <td>
                                             <div class="fw-semibold">
@@ -256,11 +358,30 @@ $uniqueMembers = count(array_unique(
                                         </td>
 
                                         <td>
-                                            <?php if ($item['status'] === 'active'): ?>
-                                                <span class="badge bg-success">Aktif</span>
-                                            <?php else: ?>
-                                                <span class="badge bg-secondary">Tidak Aktif</span>
-                                            <?php endif; ?>
+                                            <?php
+                                            $today = date('Y-m-d');
+
+                                            if ($item['status'] === 'inactive') {
+                                                $placementLabel = 'Tidak Aktif';
+                                                $placementColor = 'secondary';
+                                            } elseif ($item['start_date'] > $today) {
+                                                $placementLabel = 'Terjadwal';
+                                                $placementColor = 'info';
+                                            } elseif (
+                                                !empty($item['end_date']) &&
+                                                $item['end_date'] < $today
+                                            ) {
+                                                $placementLabel = 'Berakhir';
+                                                $placementColor = 'secondary';
+                                            } else {
+                                                $placementLabel = 'Aktif';
+                                                $placementColor = 'success';
+                                            }
+                                            ?>
+
+                                            <span class="badge bg-<?= $placementColor ?>">
+                                                <?= $placementLabel ?>
+                                            </span>
                                         </td>
 
                                         <td class="text-center">
@@ -319,6 +440,93 @@ $uniqueMembers = count(array_unique(
                     </table>
 
                 </div>
+
+                <!-- Informasi dan Pagination -->
+                    <div class="d-flex flex-column flex-md-row
+                                justify-content-between align-items-center gap-3 mt-3">
+
+                        <div class="text-muted small">
+                            Menampilkan
+                            <?= $memberTotal > 0
+                                ? (($memberPage - 1) * $memberPerPage) + 1
+                                : 0 ?>
+                            -
+                            <?= min($memberPage * $memberPerPage, $memberTotal) ?>
+                            dari <?= number_format($memberTotal) ?> data
+                        </div>
+
+                        <div class="d-flex align-items-center gap-2">
+
+                            <form method="GET"
+                                action="<?= APP_URL ?>/coach_assignments.php">
+
+                                <input type="hidden" name="tab" value="members">
+                                <input type="hidden"
+                                    name="member_status"
+                                    value="<?= htmlspecialchars($memberStatus) ?>">
+                                <input type="hidden"
+                                    name="member_search"
+                                    value="<?= htmlspecialchars($memberSearch, ENT_QUOTES, 'UTF-8') ?>">
+
+                                <input type="hidden"
+                                    name="program_id"
+                                    value="<?= $programId ?>">    
+                                <select name="member_per_page"
+                                        class="form-select form-select-sm"
+                                        onchange="this.form.submit()">
+
+                                    <?php foreach ([10, 25, 50] as $limit): ?>
+                                        <option value="<?= $limit ?>"
+                                            <?= $memberPerPage === $limit ? 'selected' : '' ?>>
+                                            <?= $limit ?> data
+                                        </option>
+                                    <?php endforeach; ?>
+
+                                </select>
+                            </form>
+
+                            <?php if ($memberTotalPages > 1): ?>
+
+                                <nav>
+                                    <ul class="pagination pagination-sm mb-0">
+
+                                        <li class="page-item <?= $memberPage <= 1 ? 'disabled' : '' ?>">
+                                            <a class="page-link"
+                                            href="<?= APP_URL ?>/coach_assignments.php?tab=members&member_status=<?= urlencode($memberStatus) ?>&member_search=<?= urlencode($memberSearch) ?>&member_per_page=<?= $memberPerPage ?>&program_id=<?= $programId ?>&member_page=<?= max(1, $memberPage - 1) ?>"
+                                                &laquo;
+                                            </a>
+                                        </li>
+
+                                        <?php for (
+                                            $pageNumber = max(1, $memberPage - 2);
+                                            $pageNumber <= min($memberTotalPages, $memberPage + 2);
+                                            $pageNumber++
+                                        ): ?>
+
+                                            <li class="page-item <?= $pageNumber === $memberPage ? 'active' : '' ?>">
+                                                <a class="page-link"
+                                                href="<?= APP_URL ?>/coach_assignments.php?tab=members&member_status=<?= urlencode($memberStatus) ?>&member_search=<?= urlencode($memberSearch) ?>&member_per_page=<?= $memberPerPage ?>&program_id=<?= $programId ?>&member_page=<?= $pageNumber ?>">
+                                                    <?= $pageNumber ?>
+                                                </a>
+                                            </li>
+
+                                        <?php endfor; ?>
+
+                                        <li class="page-item <?= $memberPage >= $memberTotalPages ? 'disabled' : '' ?>">
+                                            <a class="page-link"
+                                            href="<?= APP_URL ?>/coach_assignments.php?tab=members&member_status=<?= urlencode($memberStatus) ?>&member_search=<?= urlencode($memberSearch) ?>&member_per_page=<?= $memberPerPage ?>&program_id=<?= $programId ?>&member_page=<?= min($memberTotalPages, $memberPage + 1) ?>">
+                                                &raquo;
+                                            </a>
+                                        </li>
+
+                                    </ul>
+                                </nav>
+
+                            <?php endif; ?>
+
+                        </div>
+
+                    </div>
 
             <?php else: ?>
 

@@ -403,9 +403,9 @@ class User
                 'id' => $id,
                 'role_id' => (int) $role['id'],
                 'name' => $name,
-                'username' => trim($data['username']),
-                'email' => trim($data['email']) !== ''
-                    ? trim($data['email'])
+                'username' => trim((string) ($data['username'] ?? '')),
+                'email' => trim((string) ($data['email'] ?? '')) !== ''
+                    ? trim((string) ($data['email'] ?? ''))
                     : null
             ]);
 

@@ -16,10 +16,21 @@ class MemberScheduleController
         $this->scheduleModel = new Schedule($db);
     }
 
-    // Menampilkan seluruh penempatan anggota
-    public function index(): array
-    {
-        return $this->memberScheduleModel->getAll();
+    // Menampilkan penempatan anggota dengan filter dan pagination
+    public function index(
+        string $tab = 'active',
+        string $search = '',
+        int $programId = 0,
+        int $page = 1,
+        int $perPage = 10
+    ): array {
+        return $this->memberScheduleModel->getPaginated(
+            $tab,
+            $search,
+            $programId,
+            $page,
+            $perPage
+        );
     }
 
     // Mengambil detail penempatan
@@ -187,9 +198,16 @@ class MemberScheduleController
         }
     }
 
-    // Menghapus penempatan
-    public function delete(int $id): array
+    // Soft delete penempatan anggota
+    public function delete(int $id, int $deletedBy): array
     {
+        if ($deletedBy < 1) {
+            return [
+                'success' => false,
+                'message' => 'Identitas admin tidak valid.'
+            ];
+        }
+
         if (!$this->show($id)) {
             return [
                 'success' => false,
@@ -198,12 +216,12 @@ class MemberScheduleController
         }
 
         try {
-            $success = $this->memberScheduleModel->delete($id);
+            $success = $this->memberScheduleModel->delete($id, $deletedBy);
 
             return [
                 'success' => $success,
                 'message' => $success
-                    ? 'Penempatan anggota berhasil dihapus.'
+                    ? 'Penempatan anggota berhasil dipindahkan ke arsip.'
                     : 'Penempatan anggota gagal dihapus.'
             ];
 
@@ -212,7 +230,123 @@ class MemberScheduleController
 
             return [
                 'success' => false,
-                'message' => 'Terjadi kesalahan saat menghapus penempatan.'
+                'message' => 'Terjadi kesalahan saat mengarsipkan penempatan.'
+            ];
+        }
+    }
+
+    // Mengambil seluruh penempatan yang sudah dihapus
+    public function getDeleted(): array
+    {
+        return $this->memberScheduleModel->getDeleted();
+    }
+
+    
+    // Memulihkan penempatan anggota
+    public function restore(int $id): array
+    {
+        // Cari data di dalam arsip
+        $deletedPlacements = $this->memberScheduleModel->getDeleted();
+
+        $placement = null;
+
+        foreach ($deletedPlacements as $item) {
+            if ((int) $item['id'] === $id) {
+                $placement = $item;
+                break;
+            }
+        }
+
+        if (!$placement) {
+            return [
+                'success' => false,
+                'message' => 'Data arsip tidak ditemukan.'
+            ];
+        }
+
+        // Tentukan apakah penempatan termasuk data historis
+        $today = date('Y-m-d');
+
+        $isHistory =
+            $placement['status'] === 'inactive' ||
+            (
+                !empty($placement['end_date']) &&
+                $placement['end_date'] < $today
+            );
+
+        // Ambil informasi jadwal
+        $schedule = $this->scheduleModel->findById(
+            (int) $placement['schedule_id']
+        );
+
+        if (!$schedule) {
+            return [
+                'success' => false,
+                'message' => 'Data jadwal tidak ditemukan.'
+            ];
+        }
+
+        // Validasi hanya untuk penempatan aktif atau yang akan berjalan
+        if (!$isHistory) {
+
+            // Jadwal harus aktif
+            if ($schedule['status'] !== 'active') {
+                return [
+                    'success' => false,
+                    'message' => 'Jadwal sudah tidak aktif. Penempatan tidak dapat dipulihkan sebagai penempatan aktif.'
+                ];
+            }
+
+            // Anggota harus aktif dan sesuai program
+            $availableMembers = $this->memberScheduleModel
+                ->getAvailableMembers((int) $placement['schedule_id']);
+
+            $validMemberIds = array_map(
+                'intval',
+                array_column($availableMembers, 'id')
+            );
+
+            if (!in_array((int) $placement['member_id'], $validMemberIds, true)) {
+                return [
+                    'success' => false,
+                    'message' => 'Anggota tidak aktif atau tidak sesuai dengan program jadwal.'
+                ];
+            }
+
+            // Periksa bentrok jadwal
+            $conflict = $this->memberScheduleModel->hasConflictingSchedule(
+                (int) $placement['member_id'],
+                (int) $schedule['day_of_week'],
+                $placement['start_date'],
+                $placement['end_date'],
+                $id
+            );
+
+            if ($conflict) {
+                return [
+                    'success' => false,
+                    'message' => 'Penempatan tidak dapat dipulihkan karena berbenturan dengan jadwal anggota lainnya.'
+                ];
+            }
+        }
+
+        // Pulihkan data
+        try {
+            $success = $this->memberScheduleModel->restore($id);
+
+            return [
+                'success' => $success,
+                'message' => $success
+                    ? 'Penempatan anggota berhasil dipulihkan.'
+                    : 'Penempatan anggota gagal dipulihkan.'
+            ];
+
+        } catch (Throwable $e) {
+            error_log('Member schedule restore error: ' . $e->getMessage());
+
+            return [
+                'success' => false,
+                'message' => 'Terjadi kesalahan saat memulihkan penempatan.'
             ];
         }
     }

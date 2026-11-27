@@ -2,30 +2,21 @@
 
 declare(strict_types=1);
 
+// Load application configuration
+require_once __DIR__ . '/../config/app.php';
+
 // Load database connection
-require_once __DIR__ . '/../config/database.php';
+require_once APP_ROOT . '/config/database.php';
 
-// Application information
-$appName = 'DragonFly Swimming Club';
+// Homepage information
+$pageTitle = APP_NAME . ' | Swimming Club';
+$pageDescription = 'DragonFly Swimming Club - Building confidence, discipline, skills, and character through swimming.';
 
-// Temporary database connection check
-$dbStatus = 'Connected';
+// Load public layout header
+require APP_ROOT . '/app/Views/public/public_header.php';
 
-?>
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= htmlspecialchars($appName) ?></title>
-</head>
-<body>
+// Load homepage content
+require APP_ROOT . '/app/Views/home.php';
 
-    <h1><?= htmlspecialchars($appName) ?></h1>
-
-    <p>Website application is running.</p>
-
-    <p>Database status: <?= htmlspecialchars($dbStatus) ?></p>
-
-</body>
-</html>
+// Load public layout footer
+require APP_ROOT . '/app/Views/footer.php';

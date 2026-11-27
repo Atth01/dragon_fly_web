@@ -203,16 +203,14 @@ $detail = $_GET['detail'] ?? '';
                                     name="username"
                                     id="username"
                                     class="form-control"
-                                    minlength="4"
+                                    minlength="3"
                                     maxlength="50"
-                                    pattern="[a-zA-Z0-9_.-]{4,50}"
-                                    placeholder="Contoh: coach_dragonfly"
+                                    placeholder="Contoh: sohyun123"
                                     autocomplete="off"
                                     required>
 
                                 <div class="form-text">
-                                    Minimal 4 karakter. Gunakan huruf, angka, titik,
-                                    garis bawah, atau tanda hubung.
+                                    Username minimal 3 karakter dan maksimal 50 karakter.
                                 </div>
 
                             </div>
